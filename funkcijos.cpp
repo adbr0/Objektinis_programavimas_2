@@ -286,8 +286,8 @@ void nuskaitymas_list(std::list<studentas>& grupe, const std::string& pavadinima
     while (std::getline(failas, eilute)) {
         if (eilute.empty()) continue;
         std::istringstream iss(eilute);
-        studentas A(iss);
-        if (!(A.vardas().empty())) {
+        studentas A;
+        if (iss >> A && !(A.vardas().empty())) {
             grupe.push_back(A);
         }
     }
@@ -344,9 +344,7 @@ void failo_isv_list(const std::string& pavadinimas, const std::list<studentas>& 
     failas << "\n";
 
     for (const auto& a : grupe) {
-        failas << std::left << std::setw(15) << a.pavarde() << std::setw(15)
-               << a.vardas() << std::fixed << std::setprecision(2)
-               << std::setw(20) << a.galutinisv() << std::setw(20) << a.galutinism() << "\n";
+        failas << a << "\n";
     }
     failas.close();
 }
