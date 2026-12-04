@@ -133,3 +133,11 @@ std::istream& operator>>(std::istream& is, studentas& s) {
     }
     return is;
 }
+std::ostream& operator<<(std::ostream& os, const studentas& s) {
+    os << std::left << std::setw(15) << s.vardas_
+       << std::setw(15) << s.pavarde_
+       << std::fixed << std::setprecision(2)
+       << std::setw(18) << s.galutinisv_
+       << std::setw(18) << s.galutinism_;
+    return os;
+}
