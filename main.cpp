@@ -101,6 +101,11 @@ int main()
         std::cout << "Sukurtas laikinas objektas bloke: " << laikinas.vardas() << "\n";
     }
     std::cout << "Blokas baigtas - destruktorius atlaisvino atminti.\n";
+
+    std::cout << "\n--- 4. Abstrakcios bazines klases zmogus ---\n";
+    zmogus* z_ptr = &s1;
+    std::cout << "Bazines klases rodykle zmogus* rodanti i studentas objekta:\n" << antraste;
+    z_ptr->isvesti_info();
 }
     if (!grupe.empty())
     {
