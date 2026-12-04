@@ -63,39 +63,73 @@ int main()
         sparta_strategijos();
         return 0;
     }
-    if(!grupe.empty())
+    if (!grupe.empty())
     {
-       int r_pasirinkimas;
+        int r_pasirinkimas;
         std::cout << "\nPasirinkite rusiavimo buda:\n";
         std::cout << "1. Pagal pavarde\n";
         std::cout << "2. Pagal varda\n";
         std::cout << "3. Pagal galutini bala\n";
         std::cin >> r_pasirinkimas;
-         while(std::cin.fail() || r_pasirinkimas<1 || r_pasirinkimas>3)
+        while (std::cin.fail() || r_pasirinkimas < 1 || r_pasirinkimas > 3)
         {
             std::cin.clear();
             std::cin.ignore(1000, '\n');
-            std::cout<<"Neteisingas pasirinkimas\n";
-            std::cout << "Naujas pasirinkimas: "; std::cin >> r_pasirinkimas;
-
+            std::cout << "Neteisingas pasirinkimas. Naujas pasirinkimas: ";
+            std::cin >> r_pasirinkimas;
         }
 
         rusiavimas(grupe, r_pasirinkimas);
-        if (pasirinkimas == 1 || pasirinkimas==2)
+        if (pasirinkimas == 1 || pasirinkimas == 2)
         {
             rezultatai(grupe);
         }
+
+        int strat;
+        std::cout << "\nPasirinkite dalijimo strategija:\n";
+        std::cout << "1. 1 strategija\n";
+        std::cout << "2. 2 strategija \n";
+        std::cout << "3. 3 strategija\n";
+        std::cout << "Pasirinkimas: ";
+        std::cin >> strat;
+        while (std::cin.fail() || strat < 1 || strat > 3)
+        {
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+            std::cout << "Neteisingas pasirinkimas. Naujas pasirinkimas: ";
+            std::cin >> strat;
+        }
+
         std::vector<studentas> vargsiukai;
         std::vector<studentas> kietekai;
-        padalinti_studentai_vector3(grupe, vargsiukai);
 
-        failo_isv("vargsiukai.txt", vargsiukai);
-        failo_isv("kietekai.txt", grupe);
-
-        std::cout << "\n Studentai padalinti (naudojant 3 strategija) ir isvesti i failus:\n";
-        std::cout << "1. 'vargsiukai.txt' " << vargsiukai.size() << " studentu\n";
-        std::cout << "2. 'kietekai.txt' " << grupe.size() << " studentu\n";
+        if (strat == 1) {
+            padalinti_studentai_vector(grupe, vargsiukai, kietekai);
+            grupe.clear();
+            grupe.shrink_to_fit();
+            failo_isv("vargsiukai.txt", vargsiukai);
+            failo_isv("kietekai.txt", kietekai);
+            std::cout << "\nStudentai padalinti (1 strategija) ir isvesti i failus:\n";
+            std::cout << "1. 'vargsiukai.txt' (" << vargsiukai.size() << " studentu)\n";
+            std::cout << "2. 'kietekai.txt' (" << kietekai.size() << " studentu)\n";
+        } else if (strat == 2) {
+            padalinti_studentai_vector2(grupe, vargsiukai);
+            grupe.shrink_to_fit();
+            failo_isv("vargsiukai.txt", vargsiukai);
+            failo_isv("kietekai.txt", grupe);
+            std::cout << "\nStudentai padalinti (2 strategija) ir isvesti i failus:\n";
+            std::cout << "1. 'vargsiukai.txt' (" << vargsiukai.size() << " studentu)\n";
+            std::cout << "2. 'kietekai.txt' (" << grupe.size() << " studentu)\n";
+        } else {
+            padalinti_studentai_vector3(grupe, vargsiukai);
+            grupe.shrink_to_fit();
+            failo_isv("vargsiukai.txt", vargsiukai);
+            failo_isv("kietekai.txt", grupe);
+            std::cout << "\nStudentai padalinti (3 strategija) ir isvesti i failus:\n";
+            std::cout << "1. 'vargsiukai.txt' (" << vargsiukai.size() << " studentu)\n";
+            std::cout << "2. 'kietekai.txt' (" << grupe.size() << " studentu)\n";
+        }
     }
-
-    return 0;
+  return 0;
 }
+
