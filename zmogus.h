@@ -27,6 +27,5 @@ public:
     void set_pavarde(const std::string& p) { pavarde_ = p; }
 };
 
-#endif // ZMOGUS_H
 
 #endif // ZMOGUS_H_INCLUDED
