@@ -18,6 +18,7 @@ int main()
         std::cout << "5. Spartos vector tyrimas\n";
         std::cout << "6. Spartos list tyrimas\n";
         std::cout << "7. Spartos strategiju tyrimas\n";
+        std::cout << "8. Rule of Three ir srautu operatoriai\n";
         std::cout << "Pasirinkimas: ";
         std::cin >> pasirinkimas;
         while(std::cin.fail() || pasirinkimas<1 || pasirinkimas>7)
@@ -63,6 +64,43 @@ int main()
         sparta_strategijos();
         return 0;
     }
+    else if (pasirinkimas == 8) {
+    std::cout << "\n 1. Ivestis ir isvestis \n";
+
+    std::cout << "\nAutomatinis nuskaitymas \n";
+    std::istringstream auto_srautas("Jonas Jonaitis 8 9 10 9");
+    studentas s_auto;
+    auto_srautas >> s_auto;
+
+    std::cout << std::left << std::setw(15) << "Pavarde" << std::setw(15) << "Vardas"
+              << std::setw(20) << "Galutinis (Vid.)" << std::setw(20) << "Galutinis (Med.)" << "\n";
+    std::cout << std::string(70, '-') << "\n";
+    std::cout << s_auto << "\n";
+
+    std::cout << "\nRankinis ivedimas\n";
+    studentas s1;
+    std::cin >> s1;
+    std::cout << "\nNuskaitytas studentas\n" << s1 << "\n";
+
+    std::cout << "\n2. Rule of Three\n";
+    studentas s2(s1);
+    studentas s3;
+    s3 = s1;
+
+    s1.set_vardas("PAKEISTAS");
+    s1.set_egz(1);
+    s1.skaiciuoti_galutini();
+
+    std::cout << "Originalas s1 (po pakeitimo):\n" << s1 << "\n";
+    std::cout << "Kopija s2(s1) \n" << s2 << "\n";
+    std::cout << "Kopija s3 = s1 \n" << s3 << "\n";
+
+    {
+        studentas laikinas(s1);
+        std::cout << "\nSukurtas laikinas objektas " << laikinas.vardas() << "\n";
+    }
+    std::cout << "Destruktorius atlaisvino atminti.\n";
+}
     if (!grupe.empty())
     {
         int r_pasirinkimas;
