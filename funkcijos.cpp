@@ -32,66 +32,20 @@ void nuskaitymas(std::vector<studentas>& grupe, const std::string& pavadinimas)
 
 void ivestis_r(std::vector<studentas>& grupe)
 {
-    static std::list<studentas> grupe_list;
-    while (true) {
-        studentas A;
-        std::string v, p;
-        std::cout << "Iveskite per tarpa studento varda ir pavarde: ";
-        std::cin >> v >> p;
-        A.set_vardas(v);
-        A.set_pavarde(p);
-        std::cin.ignore(1000, '\n');
+    char testi = 't';
+    while (testi == 't' || testi == 'T') {
+        studentas stud;
+        std::cin >> stud;
+        grupe.push_back(stud);
 
-        while (true) {
-            int l;
-            std::cout << "Iveskite namu darbu pazymi: ";
-            std::cin >> l;
-
-            while (std::cin.fail() || l < 1 || l > 10) {
-                std::cin.clear();
-                std::cin.ignore(1000, '\n');
-                std::cout << "Neteisingas pazymys. Iveskite skaiciu nuo 1 iki 10: ";
-                std::cin >> l;
-            }
-            A.add_pazymys(l);
-
-            char klausimas;
-            while (true) {
-                std::cout << "Ar studentas dar turi pazymiu? (t/n): ";
-                std::cin >> klausimas;
-                if (klausimas == 't' || klausimas == 'T' || klausimas == 'n' || klausimas == 'N') break;
-                std::cout << "Neteisingas pasirinkimas. Iveskite t arba n.\n";
-            }
-            if (klausimas == 'n' || klausimas == 'N') break;
-        }
-
-        int e;
-        std::cout << "Iveskite studento egzamino rezultata: ";
-        std::cin >> e;
-        while (std::cin.fail() || e < 1 || e > 10) {
+        std::cout << "\nAr norite prideti dar viena studenta? ";
+        std::cin >> testi;
+        while (testi != 't' && testi != 'T' && testi != 'n' && testi != 'N') {
             std::cin.clear();
-            std::cin.ignore(1000, '\n');
-            std::cout << "Neteisingas pazymys. Iveskite skaiciu nuo 1 iki 10: ";
-            std::cin >> e;
+            std::cin.ignore(10000, '\n');
+            std::cout << "Iveskite 't'/'n' ";
+            std::cin >> testi;
         }
-        A.set_egz(e);
-
-        A.skaiciuoti_galutini();
-        grupe.push_back(A);
-        grupe_list.push_back(A);
-
-        std::cout << "\n Atminties adresai: \n";
-        std::cout << "std::vector: " << &(grupe.back()) << "\n";
-        std::cout << "std::list: " << &(grupe_list.back()) << "\n\n";
-
-        char klausimas;
-        while (true) {
-            std::cout << "Ar dar yra studentu? (t/n): ";
-            std::cin >> klausimas;
-            if (klausimas == 't' || klausimas == 'T' || klausimas == 'n' || klausimas == 'N') break;
-            std::cout << "Neteisingas pasirinkimas. Iveskite t arba n.\n";
-        }
-        if (klausimas == 'n' || klausimas == 'N') break;
     }
 }
 
