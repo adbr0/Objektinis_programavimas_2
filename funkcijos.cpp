@@ -135,10 +135,8 @@ void rezultatai(const std::vector<studentas>& grupe)
     for (int i = 0; i < 70; i++) std::cout << "-";
     std::cout << "\n";
 
-    for (const auto& B : grupe) {
-        std::cout << std::left << std::setw(15) << B.pavarde() << std::setw(15)
-                  << B.vardas() << std::fixed << std::setprecision(2)
-                  << std::setw(20) << B.galutinisv() << std::setw(20) << B.galutinism() << "\n";
+   for (const auto& B : grupe) {
+        std::cout << B << "\n";
     }
 }
 
@@ -204,9 +202,7 @@ void failo_isv(const std::string& pavadinimas, const std::vector<studentas>& gru
     failas << "\n";
 
     for (const auto& a : grupe) {
-        failas << std::left << std::setw(15) << a.pavarde() << std::setw(15)
-               << a.vardas() << std::fixed << std::setprecision(2)
-               << std::setw(20) << a.galutinisv() << std::setw(20) << a.galutinism() << "\n";
+        failas << a << "\n";
     }
     failas.close();
 }
