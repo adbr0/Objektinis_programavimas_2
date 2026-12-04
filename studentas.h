@@ -15,7 +15,7 @@ private:
     double galutinism_;
 
 public:
-//  numatytas
+    //numatytas
     studentas(): egzaminas_(0), galutinisv_(0.0), galutinism_(0.0) {}
 
     studentas(std::istream& is);
@@ -39,7 +39,6 @@ public:
 
     std::istream& read_studenta(std::istream& is);
     void skaiciuoti_galutini();
-
 };
 
 double vidurkis(const std::vector<int>& pazymiai);
@@ -47,4 +46,5 @@ double mediana(std::vector<int> pazymiai);
 bool compare_pagal_varda(const studentas& A, const studentas& B);
 bool compare_pagal_pavarde(const studentas& A, const studentas& B);
 bool compare_pagal_galutini(const studentas& A, const studentas& B);
+
 #endif // STUDENTAS_H_INCLUDED
