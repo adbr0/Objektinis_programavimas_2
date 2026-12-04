@@ -38,7 +38,7 @@ void ivestis_r(std::vector<studentas>& grupe)
         std::cin >> stud;
         grupe.push_back(stud);
 
-        std::cout << "\nAr norite prideti dar viena studenta? ";
+        std::cout << "\n Ar norite prideti dar viena studenta? ";
         std::cin >> testi;
         while (testi != 't' && testi != 'T' && testi != 'n' && testi != 'N') {
             std::cin.clear();
@@ -54,7 +54,7 @@ void generuoti_paz(std::vector<studentas>& grupe)
     while (true) {
         studentas A;
         std::string v, p;
-        std::cout << "Iveskite per tarpa studento varda ir pavarde: ";
+        std::cout << "Iveskite per tarpa studento varda ir pavarde ";
         std::cin >> v >> p;
         A.set_vardas(v);
         A.set_pavarde(p);

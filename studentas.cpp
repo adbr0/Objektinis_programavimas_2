@@ -1,7 +1,9 @@
 #include "studentas.h"
+#include "funkcijos.h"
 #include <algorithm>
 #include <numeric>
 #include <sstream>
+#include <iomanip>
 
 studentas::studentas(std::istream& is): egzaminas_(0), galutinisv_(0.0), galutinism_(0.0){
     read_studenta(is);
@@ -51,15 +53,6 @@ std::istream& studentas::read_studenta(std::istream& is){
     return is;
 
 }
-
-void studentas::skaiciuoti_galutini(){
-    double v=vidurkis(pazymys_);
-    double m=mediana(pazymys_);
-    galutinisv_ = 0.4*v + 0.6*egzaminas_;
-    galutinism_ = 0.4*m + 0.6*egzaminas_;
-}
-
-
 double vidurkis(const std::vector<int>& pazymiai)
 {
     if(pazymiai.empty()) return 0.0;
@@ -77,6 +70,15 @@ double mediana(std::vector<int> pazymiai)
      }
      return pazymiai[n/2];
 }
+void studentas::skaiciuoti_galutini(){
+    double v=vidurkis(pazymys_);
+    double m=mediana(pazymys_);
+    galutinisv_ = 0.4*v + 0.6*egzaminas_;
+    galutinism_ = 0.4*m + 0.6*egzaminas_;
+}
+
+
+
 bool compare_pagal_varda(const studentas& A, const studentas& B)
 {
     return A.vardas()<B.vardas();
@@ -120,24 +122,24 @@ std::istream& operator>>(std::istream& is, studentas& s) {
             }
         }
 
-        std::cout << "Iveskite egzamino pazymi";
+        std::cout << "Iveskite egzamino pazymi ";
         while (!(is >> s.egzaminas_) || s.egzaminas_ < 1 || s.egzaminas_ > 10) {
             is.clear();
             is.ignore(10000, '\n');
             std::cout << "Iveskite egzamino pazymi nuo 1 iki 10: ";
         }
 
-        s.skaiciuotiGalutinius();
+        s.skaiciuoti_galutini();
     } else {
         s.read_studenta(is);
     }
     return is;
 }
 std::ostream& operator<<(std::ostream& os, const studentas& s) {
-    os << std::left << std::setw(15) << s.vardas_
-       << std::setw(15) << s.pavarde_
+    os << std::left << std::setw(15) << s.pavarde_
+       << std::setw(15) << s.vardas_
        << std::fixed << std::setprecision(2)
-       << std::setw(18) << s.galutinisv_
-       << std::setw(18) << s.galutinism_;
+       << std::setw(20) << s.galutinisv_
+       << std::setw(20) << s.galutinism_;
     return os;
 }

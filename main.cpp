@@ -4,6 +4,7 @@
 #include <ctime>
 #include "studentas.h"
 #include "funkcijos.h"
+#include <iomanip>
 
 int main()
 {
@@ -21,7 +22,7 @@ int main()
         std::cout << "8. Rule of Three ir srautu operatoriai\n";
         std::cout << "Pasirinkimas: ";
         std::cin >> pasirinkimas;
-        while(std::cin.fail() || pasirinkimas<1 || pasirinkimas>7)
+        while(std::cin.fail() || pasirinkimas<1 || pasirinkimas>8)
         {
             std::cin.clear();
             std::cin.ignore(1000, '\n');
@@ -65,41 +66,41 @@ int main()
         return 0;
     }
     else if (pasirinkimas == 8) {
-    std::cout << "\n 1. Ivestis ir isvestis \n";
+    std::string antraste = "Pavarde        Vardas         Galutinis (Vid.)    Galutinis (Med.)\n"
+                           "----------------------------------------------------------------------\n";
 
-    std::cout << "\nAutomatinis nuskaitymas \n";
+    std::cout << "\n--- 1. Ivesties ir isvesties demonstracija ---\n";
+
+    std::cout << "\nAutomatinis nuskaitymas \n" << antraste;
     std::istringstream auto_srautas("Jonas Jonaitis 8 9 10 9");
     studentas s_auto;
     auto_srautas >> s_auto;
-
-    std::cout << std::left << std::setw(15) << "Pavarde" << std::setw(15) << "Vardas"
-              << std::setw(20) << "Galutinis (Vid.)" << std::setw(20) << "Galutinis (Med.)" << "\n";
-    std::cout << std::string(70, '-') << "\n";
     std::cout << s_auto << "\n";
 
-    std::cout << "\nRankinis ivedimas\n";
+    std::cout << "\nRankinis ivedimas is klaviaturos (cin >> s1):\n";
     studentas s1;
     std::cin >> s1;
-    std::cout << "\nNuskaitytas studentas\n" << s1 << "\n";
+    std::cout << "\nNuskaitytas studentas:\n" << antraste << s1 << "\n";
 
-    std::cout << "\n2. Rule of Three\n";
+    std::cout << "\n--- 2. Rule of Three ---\n";
     studentas s2(s1);
     studentas s3;
     s3 = s1;
 
-    s1.set_vardas("PAKEISTAS");
+    s1.set_vardas("pakeistas");
     s1.set_egz(1);
     s1.skaiciuoti_galutini();
 
-    std::cout << "Originalas s1 (po pakeitimo):\n" << s1 << "\n";
-    std::cout << "Kopija s2(s1) \n" << s2 << "\n";
-    std::cout << "Kopija s3 = s1 \n" << s3 << "\n";
+    std::cout << "\nOriginalus objektas s1 (po pakeitimo):\n" << antraste << s1 << "\n";
+    std::cout << "\nKopija s2(s1)\n" << antraste << s2 << "\n";
+    std::cout << "\nKopija s3 = s1\n" << antraste << s3 << "\n";
 
+    std::cout << "\n--- 3. Destruktorius ---\n";
     {
         studentas laikinas(s1);
-        std::cout << "\nSukurtas laikinas objektas " << laikinas.vardas() << "\n";
+        std::cout << "Sukurtas laikinas objektas bloke: " << laikinas.vardas() << "\n";
     }
-    std::cout << "Destruktorius atlaisvino atminti.\n";
+    std::cout << "Blokas baigtas - destruktorius atlaisvino atminti.\n";
 }
     if (!grupe.empty())
     {

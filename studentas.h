@@ -24,24 +24,26 @@ public:
     studentas& operator=(const studentas& kitas);
     ~studentas();
 
+
     friend std::istream& operator>>(std::istream& is, studentas& s);
     friend std::ostream& operator<<(std::ostream& os, const studentas& s);
 
-    std::string getVardas() const { return vardas_; }
-    std::string getPavarde() const { return pavarde_; }
-    double getGalutinisv() const { return galutinisv_; }
-    double getGalutinism() const { return galutinism_; }
-    const std::vector<int>& getPazymiai() const { return pazymys_; }
-    int getEgzaminas() const { return egzaminas_; }
 
-    void setVardas(const std::string& v) { vardas_ = v; }
-    void setPavarde(const std::string& p) { pavarde_ = p; }
-    void setPazymiai(const std::vector<int>& paz) { pazymys_ = paz; }
-    void setEgzaminas(int egz) { egzaminas_ = egz; }
+    std::string vardas() const { return vardas_; }
+    std::string pavarde() const { return pavarde_; }
+    double galutinisv() const { return galutinisv_; }
+    double galutinism() const { return galutinism_; }
 
-    void skaiciuotiGalutinius();
+
+    void set_vardas(const std::string& v) { vardas_ = v; }
+    void set_pavarde(const std::string& p) { pavarde_ = p; }
+    void add_pazymys(int p) { pazymys_.push_back(p); }
+    void set_egz(int egz) { egzaminas_ = egz; }
+    void skaiciuoti_galutini();
 };
 
-bool compare(const studentas& a, const studentas& b);
+bool compare_pagal_varda(const studentas& a, const studentas& b);
+bool compare_pagal_pavarde(const studentas& a, const studentas& b);
+bool compare_pagal_galutini(const studentas& a, const studentas& b);
 
 #endif // STUDENTAS_H
