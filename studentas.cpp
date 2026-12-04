@@ -5,30 +5,33 @@
 #include <sstream>
 #include <iomanip>
 
-studentas::studentas(std::istream& is): egzaminas_(0), galutinisv_(0.0), galutinism_(0.0){
+studentas::studentas(std::istream& is)
+    : zmogus(), egzaminas_(0), galutinisv_(0.0), galutinism_(0.0) {
     read_studenta(is);
 }
 
 studentas::studentas(const studentas& kitas)
-    : vardas_(kitas.vardas_), pavarde_(kitas.pavarde_),
-    pazymys_(kitas.pazymys_), egzaminas_(kitas.egzaminas_),
-    galutinisv_(kitas.galutinisv_), galutinism_(kitas.galutinism_) {}
+    : zmogus(kitas),
+      pazymys_(kitas.pazymys_), egzaminas_(kitas.egzaminas_),
+      galutinisv_(kitas.galutinisv_), galutinism_(kitas.galutinism_) {}
 
-studentas& studentas::operator=(const studentas& kitas){
-    if(this!=&kitas){
-        vardas_=kitas.vardas_;
-        pavarde_=kitas.pavarde_;
-        pazymys_=kitas.pazymys_;
-        egzaminas_=kitas.egzaminas_;
-        galutinism_=kitas.galutinism_;
-        galutinisv_=kitas.galutinisv_;
+studentas& studentas::operator=(const studentas& kitas) {
+    if (this != &kitas) {
+        zmogus::operator=(kitas);
+        pazymys_ = kitas.pazymys_;
+        egzaminas_ = kitas.egzaminas_;
+        galutinism_ = kitas.galutinism_;
+        galutinisv_ = kitas.galutinisv_;
     }
     return *this;
-
 }
 
-studentas::~studentas(){
+studentas::~studentas() {
     pazymys_.clear();
+}
+
+void studentas::isvesti_info() const {
+    std::cout << *this << "\n";
 }
 
 std::istream& studentas::read_studenta(std::istream& is){
