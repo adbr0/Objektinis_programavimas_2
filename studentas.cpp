@@ -89,3 +89,47 @@ bool compare_pagal_galutini(const studentas& A, const studentas& B)
 {
     return A.galutinisv()<B.galutinisv();
 }
+std::istream& operator>>(std::istream& is, studentas& s) {
+    if (&is == &std::cin) {
+        s.pazymys_.clear();
+        std::cout << "Iveskite varda: ";
+        if (!(is >> s.vardas_)) return is;
+
+        std::cout << "Iveskite pavarde: ";
+        if (!(is >> s.pavarde_)) return is;
+
+        char pasirinkimas = 't';
+        while (pasirinkimas == 't' || pasirinkimas == 'T') {
+            int p;
+            std::cout << "Iveskite namu darbu pazymi (1-10): ";
+            while (!(is >> p) || p < 1 || p > 10) {
+                is.clear();
+                is.ignore(10000, '\n');
+                std::cout << "Iveskite skaiciu nuo 1 iki 10: ";
+            }
+            s.pazymys_.push_back(p);
+
+            std::cout << "Ar dar yra pazymiu? (t/n): ";
+            is >> pasirinkimas;
+            while (pasirinkimas != 't' && pasirinkimas != 'T' &&
+                   pasirinkimas != 'n' && pasirinkimas != 'N') {
+                is.clear();
+                is.ignore(10000, '\n');
+                std::cout << "Iveskite 't'/'n' ";
+                is >> pasirinkimas;
+            }
+        }
+
+        std::cout << "Iveskite egzamino pazymi";
+        while (!(is >> s.egzaminas_) || s.egzaminas_ < 1 || s.egzaminas_ > 10) {
+            is.clear();
+            is.ignore(10000, '\n');
+            std::cout << "Iveskite egzamino pazymi nuo 1 iki 10: ";
+        }
+
+        s.skaiciuotiGalutinius();
+    } else {
+        s.read_studenta(is);
+    }
+    return is;
+}
