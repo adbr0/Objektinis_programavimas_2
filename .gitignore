@@ -1,6 +1,10 @@
 #Failai ir bibliotekos
 *.exe
 *.o
+*.out
+*.a
+*.so
+*.dll
 
 #Code::Blocks nustatymai
 *.cbp
@@ -9,6 +13,16 @@
 obj/
 bin/
 objektinis/
+.vs/
+.vscode/
+.idea/
+
+#CMake ir Make sugeneruoti aplankai
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
 
 #Testiniai ir sugeneruoti failai
 studentai_*.txt
@@ -18,3 +32,7 @@ vargsiukai_vector_*.txt
 kietekai_vector_*.txt
 vargsiukai_list_*.txt
 kietekai_list_*.txt
+
+#Šiūkšlės
+.DS_Store
+Thumbs.db
