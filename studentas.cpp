@@ -4,6 +4,7 @@
 #include <numeric>
 #include <sstream>
 #include <iomanip>
+#include <iostream>
 
 studentas::studentas(std::istream& is)
     : zmogus(), egzaminas_(0), galutinisv_(0.0), galutinism_(0.0) {

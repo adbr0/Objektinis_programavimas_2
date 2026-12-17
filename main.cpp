@@ -103,6 +103,7 @@ int main()
     std::cout << "Blokas baigtas - destruktorius atlaisvino atminti.\n";
 
     std::cout << "\n--- 4. Abstrakcios bazines klases zmogus ---\n";
+    //zmogus z; // Negalima sukurti abstrakcios klases objekto
     zmogus* z_ptr = &s1;
     std::cout << "Bazines klases rodykle zmogus* rodanti i studentas objekta:\n" << antraste;
     z_ptr->isvesti_info();
