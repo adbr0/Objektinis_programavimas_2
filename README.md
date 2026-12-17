@@ -228,3 +228,20 @@ Projektas naudoja automatizuotą `Makefile` surinkimo sistemą su `-O3` vėliav�
     * **1 strategija:** Neefektyviausia - reikalauja 100% papildomos atminties, nes visi studentai dubliuojami naujuose konteineriuose.
     * **2 strategija:** Reikalauja 40–50% papildomos atminties.
     * **3 strategija (`stable_partition`):** Efektyviausia – studentai pertvarkomi tame pačiame vektoriuje, todėl papildomos atminties beveik nereikia.
+
+## [v2.0] – Doxygen dokumentacija, Unit testai ir galutinė versija
+
+Šioje versijoje sugeneruota HTML dokumentacija, pridėti automatiniai Unit testai `studentas` klasei, atnaujintas `Makefile` bei išvalyta repozicija (pašalinti pasikartojantys failai ir IDE šiukšlės).
+
+### Naudojimosi instrukcija
+Paleidus programą (`programa.exe` arba `./programa`), konsolėje pasirenkamas norimas meniu punktas (`1–8`): rankinis/atsitiktinis įvedimas, nuskaitymas iš failo, testinių failų generavimas, spartos tyrimai (`vector`, `list`, strategijos) arba „Rule of Three“ ir `zmogus` klasės demonstracija (`8`).
+
+### Doxygen HTML dokumentacija
+Klasės `zmogus` ir `studentas` (`zmogus.h`, `studentas.h`) pakomentuotos Doxygen formatu. Sugeneruota dokumentacija yra kataloge `html/` (atidaryti `html/index.html`).
+
+<img width="959" height="473" alt="image" src="https://github.com/user-attachments/assets/b7e48b9b-4d9d-4c63-af20-b210268f9c29" />
+
+### Unit testai (`testai.cpp`)
+Automatiniai testai su `<cassert>` tikrina `studentas` klasės numatytąjį konstruktorių, galutinio balo skaičiavimą, kopijavimo konstruktorių, priskyrimo operatorių (`operator=`, įskaitant `s3 = s3`) ir nuskaitymą iš srauto (`operator>>`). Paleidimas: `make test` (arba `mingw32-make test`).
+
+<img width="347" height="71" alt="image" src="https://github.com/user-attachments/assets/125867cf-7fef-4653-9f21-3b6455fe0f7e" />
