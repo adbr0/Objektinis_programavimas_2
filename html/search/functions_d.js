@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['_7estudentas_0',['~studentas',['../classstudentas.html#abbac9b39cbb8d75c9a3c0c5026356e7c',1,'studentas']]],
-  ['_7ezmogus_1',['~zmogus',['../classzmogus.html#a67d08c33049ff379f5c8b72745416239',1,'zmogus']]]
+  ['vardas_0',['vardas',['../classzmogus.html#a48d97a351f54773a1d77e23931c517ad',1,'zmogus']]],
+  ['vidurkis_1',['vidurkis',['../studentas_8cpp.html#a7ee337fe653719b5f53163471d334467',1,'studentas.cpp']]]
 ];

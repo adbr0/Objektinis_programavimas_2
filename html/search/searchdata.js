@@ -2,8 +2,8 @@ var indexSectionsWithContent =
 {
   0: "0123:abcdefgiklmnoprstvz~į–„",
   1: "sz",
-  2: "fmrsz",
-  3: "acfgimnoprsvz~",
+  2: "fmrstz",
+  3: "acfgilmnoprstvz~",
   4: "pv",
   5: "o",
   6: "s"

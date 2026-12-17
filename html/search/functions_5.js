@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4',1,'main.cpp']]],
-  ['mediana_1',['mediana',['../studentas_8cpp.html#aac0aa98f6e7ed5ccb567cb0e806c071f',1,'studentas.cpp']]]
+  ['lygus_0',['lygus',['../testai_8cpp.html#a5da579f2a1bde0c0fa8bbf6935ba3c00',1,'testai.cpp']]]
 ];
