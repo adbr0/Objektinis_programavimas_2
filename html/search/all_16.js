@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['v0_201_0',['[v0.1]',['../md__r_e_a_d_m_e.html#autotoc_md2',1,'']]],
+  ['v0_202_1',['[v0.2]',['../md__r_e_a_d_m_e.html#autotoc_md3',1,'']]],
+  ['v0_203_20–_20konteinerių_20spartos_20analizė_3a_20std_3a_3avector_20vs_20std_3a_3alist_2',['[v0.3] – Konteinerių spartos analizė: std::vector vs std::list',['../md__r_e_a_d_m_e.html#autotoc_md4',1,'']]],
+  ['v0_203_20išvada_3a_3',['v0.3 Išvada:',['../md__r_e_a_d_m_e.html#autotoc_md19',1,'']]],
+  ['v1_200_20–_20studentų_20dalijimo_20strategijų_20optimizavimas_20ir_20spartos_20analizė_4',['[v1.0] – Studentų dalijimo strategijų optimizavimas ir spartos analizė',['../md__r_e_a_d_m_e.html#autotoc_md22',1,'']]],
+  ['v1_200_20išvados_20ir_20analizė_3a_5',['v1.0 Išvados ir analizė:',['../md__r_e_a_d_m_e.html#autotoc_md45',1,'']]],
+  ['v1_201_20išvados_20ir_20analizė_3a_6',['v1.1 Išvados ir analizė:',['../md__r_e_a_d_m_e.html#autotoc_md71',1,'']]],
+  ['v1_201_20perėjimas_20prie_20tt_20class_20studentas_20tt_20ir_20kompiliatoriaus_20optimizavimo_20lygių_20analizė_7',['[v1.1] Perėjimas prie &lt;tt&gt;class studentas&lt;/tt&gt; ir kompiliatoriaus optimizavimo lygių analizė',['../md__r_e_a_d_m_e.html#autotoc_md47',1,'']]],
+  ['v1_201_20tt_20_3a_8',['3. Testavimo eigos ekrano nuotraukos (&lt;tt&gt;v1.1&lt;/tt&gt;):',['../md__r_e_a_d_m_e.html#autotoc_md58',1,'']]],
+  ['v1_201_20tt_20vs_20tt_20v1_202_20tt_9',['3. Programos spartos analizė (&lt;tt&gt;v1.1&lt;/tt&gt; vs &lt;tt&gt;v1.2&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md81',1,'']]],
+  ['v1_202_20tt_10',['3. Programos spartos analizė (&lt;tt&gt;v1.1&lt;/tt&gt; vs &lt;tt&gt;v1.2&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md81',1,'']]],
+  ['v1_202_20versija_3a_20„rule_20of_20three“_20ir_20perdengti_20srauto_20operatoriai_20tt_20tt_20tt_20tt_11',['v1.2 Versija: „Rule of Three“ ir perdengti srauto operatoriai (&lt;tt&gt;\&gt;\&gt;&lt;/tt&gt;, &lt;tt&gt;\&lt;\&lt;&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md72',1,'']]],
+  ['vardas_12',['vardas',['../classzmogus.html#a48d97a351f54773a1d77e23931c517ad',1,'zmogus']]],
+  ['vardas_5f_13',['vardas_',['../classzmogus.html#afd058850030e111c47eceb328c65c142',1,'zmogus']]],
+  ['veikimo_20demonstracija_14',['Veikimo demonstracija',['../md__r_e_a_d_m_e.html#autotoc_md79',1,'']]],
+  ['veikimo_20spartos_20palyginimas_20tt_20std_3a_3avector_20tt_15',['2. Programos veikimo spartos palyginimas (&lt;tt&gt;std::vector&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md51',1,'']]],
+  ['versija_3a_20„rule_20of_20three“_20ir_20perdengti_20srauto_20operatoriai_20tt_20tt_20tt_20tt_16',['v1.2 Versija: „Rule of Three“ ir perdengti srauto operatoriai (&lt;tt&gt;\&gt;\&gt;&lt;/tt&gt;, &lt;tt&gt;\&lt;\&lt;&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md72',1,'']]],
+  ['vidurkiai_20_3a_17',['vidurkiai :',['../md__r_e_a_d_m_e.html#autotoc_md24',1,'Spartos tyrimo rezultatų palyginimas (3 bandymai ir vidurkiai):'],['../md__r_e_a_d_m_e.html#autotoc_md7',1,'Spartos tyrimo rezultatų palyginimas (vidurkiai):']]],
+  ['vidurkis_18',['vidurkis',['../studentas_8cpp.html#a7ee337fe653719b5f53163471d334467',1,'studentas.cpp']]],
+  ['vs_20std_3a_3alist_19',['[v0.3] – Konteinerių spartos analizė: std::vector vs std::list',['../md__r_e_a_d_m_e.html#autotoc_md4',1,'']]],
+  ['vs_20tt_20v1_202_20tt_20',['3. Programos spartos analizė (&lt;tt&gt;v1.1&lt;/tt&gt; vs &lt;tt&gt;v1.2&lt;/tt&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md81',1,'']]],
+  ['vykdomųjų_20failų_20tt_20class_5fo_20exe_20tt_20dydžiai_21',['Vykdomųjų failų (&lt;tt&gt;class_O*.exe&lt;/tt&gt;) dydžiai',['../md__r_e_a_d_m_e.html#autotoc_md60',1,'']]],
+  ['vykdomųjų_20failų_20tt_20exe_20tt_20dydžių_20palyginimas_22',['1. Vykdomųjų failų (&lt;tt&gt;.exe&lt;/tt&gt;) dydžių palyginimas',['../md__r_e_a_d_m_e.html#autotoc_md49',1,'']]],
+  ['vykdomųjų_20failų_20tt_20struct_5fo_20exe_20tt_20dydžiai_23',['Vykdomųjų failų (&lt;tt&gt;struct_O*.exe&lt;/tt&gt;) dydžiai',['../md__r_e_a_d_m_e.html#autotoc_md66',1,'']]]
+];
